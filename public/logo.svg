@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" role="img">
+  <title>Dream Crepes</title>
+  <rect width="280" height="64" rx="10" fill="#4a3224"/>
+  <circle cx="32" cy="32" r="13" fill="none" stroke="#b7c99a" stroke-width="3"/>
+  <path d="M23 37c5-7 13-7 18 0" fill="none" stroke="#f4ead8" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="54" y="41" fill="#f4ead8" font-family="Georgia, serif" font-size="24" font-weight="700">Dream Crepes</text>
+</svg>
