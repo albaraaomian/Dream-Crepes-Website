@@ -55,7 +55,7 @@ export const site = {
   orderLink: "https://www.doordash.com/store/dream-crepes-dearborn-52803543/124060348/?pickup=true",
   orderLabel: "Order on DoorDash",
   /** Empty string hides Instagram links in the header, footer, and structured data. */
-  instagram: "",
+  instagram: "https://www.instagram.com/dreamcrepeco",
   feeNotice: "",
   cartNote:
     "Preview cart only. Items are not sent to the order link. Choose them again there. Final prices and availability are confirmed at checkout.",

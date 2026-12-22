@@ -332,7 +332,7 @@ function Index() {
             {featuredItems.map((item, index) => (
               <article className="featured-card" key={item.id}>
                 <div className={`featured-art art-${index}`}>
-                  <img src={item.image} alt={item.name} loading="lazy" decoding="async" />
+                  <img src={item.image} alt={item.name} decoding="async" />
                   {item.badge && <span className="item-badge">{item.badge}</span>}
                 </div>
                 <div className="featured-body">
@@ -580,7 +580,14 @@ function Index() {
             <span className="eyebrow">{site.copy.lastCallEyebrow}</span>
             <h2>{site.copy.lastCallHeading}</h2>
           </div>
-          <OrderButton />
+          <div className="last-call-actions">
+            <OrderButton />
+            {site.instagram ? (
+              <a className="button secondary" href={site.instagram} target="_blank" rel="noopener noreferrer">
+                <Instagram size={17} /> Follow us on Instagram
+              </a>
+            ) : null}
+          </div>
         </section>
       </main>
       <footer id="contact">
@@ -601,15 +608,14 @@ function Index() {
               <a href={site.orderLink} target="_blank" rel="noopener noreferrer">
                 {site.orderLabel} <ArrowUpRight size={14} />
               </a>
+              {site.instagram ? (
+                <a href={site.instagram} target="_blank" rel="noopener noreferrer">
+                  Follow us on Instagram
+                </a>
+              ) : null}
             </div>
           </div>
           {site.feeNotice ? <p className="footer-fee">{site.feeNotice}</p> : null}
-          {site.instagram ? (
-            <a className="instagram-follow" href={site.instagram} target="_blank" rel="noopener noreferrer">
-              <Instagram size={20} aria-hidden="true" />
-              Follow us
-            </a>
-          ) : null}
           <div className="footer-bottom">
             <span>
               © {new Date().getUTCFullYear()} {site.name}.
