@@ -204,7 +204,9 @@ function Index() {
 
   function jump(id: string) {
     setMobileNav(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    }, 50);
   }
 
   const promises = [...site.promises, site.address];
@@ -267,43 +269,44 @@ function Index() {
         )}
       </header>
       <main>
-        <section className="hero container">
-          <div className="hero-copy">
-            <div className="eyebrow">
-              <span /> {site.hero.eyebrow}
-            </div>
-            <h1>
-              {site.hero.lead}
-              <br />
-              <em>{site.name}</em>
-            </h1>
-            <p className="hero-subline multiline">{site.tagline}</p>
-            <div className="hero-buttons">
-              <OrderButton />
-              <a className="button secondary" href="#menu">
-                View menu <ArrowRight size={18} />
-              </a>
-            </div>
-            <div className={`status-pill ${status?.open ? "is-open" : ""}`}>
-              <span />
-              {hoursLabel}
-            </div>
-            <div className="hero-facts">
-              <Clock3 size={15} /> <span className="multiline">{site.hours}</span>
-              <span className="fact-divider">·</span>
-              <MapPin size={15} />
-              <span className="multiline">{site.address}</span>
+        <section className="hero">
+          <div className="hero-media">
+            <img src={site.hero.image} alt={site.hero.imageAlt} fetchPriority="high" />
+          </div>
+          <div className="hero-shade" aria-hidden="true" />
+          <div className="hero-inner container">
+            <div className="hero-copy">
+              <div className="eyebrow">
+                <span /> {site.hero.eyebrow}
+              </div>
+              <h1>
+                {site.hero.lead}
+                <br />
+                <em>{site.name}</em>
+              </h1>
+              <p className="hero-subline multiline">{site.tagline}</p>
+              <div className="hero-buttons">
+                <OrderButton />
+                <a className="button secondary" href="#menu">
+                  View menu <ArrowRight size={18} />
+                </a>
+              </div>
+              <div className={`status-pill ${status?.open ? "is-open" : ""}`}>
+                <span />
+                {hoursLabel}
+              </div>
+              <div className="hero-facts">
+                <MapPin size={15} />
+                <span className="multiline">{site.address}</span>
+              </div>
             </div>
           </div>
-          <div className="hero-visual">
-            <img src={site.hero.image} alt={site.hero.imageAlt} />
-            <div className="fresh-stamp">
-              {site.hero.stamp[0]}
-              <br />
-              <span>{site.hero.stamp[1]}</span>
-              <br />
-              {site.hero.stamp[2]}
-            </div>
+          <div className="fresh-stamp">
+            {site.hero.stamp[0]}
+            <br />
+            <span>{site.hero.stamp[1]}</span>
+            <br />
+            {site.hero.stamp[2]}
           </div>
         </section>
         <div className="promise-strip">
@@ -329,7 +332,7 @@ function Index() {
             {featuredItems.map((item, index) => (
               <article className="featured-card" key={item.id}>
                 <div className={`featured-art art-${index}`}>
-                  <img src={item.image} alt="" />
+                  <img src={item.image} alt={item.name} loading="lazy" decoding="async" />
                   {item.badge && <span className="item-badge">{item.badge}</span>}
                 </div>
                 <div className="featured-body">
@@ -356,7 +359,8 @@ function Index() {
           <div className="shop-grid">
             {site.gallery.map((photo) => (
               <figure key={photo.src}>
-                <img src={photo.src} alt={photo.alt} />
+                <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+                <figcaption>{photo.caption ?? photo.alt}</figcaption>
               </figure>
             ))}
           </div>
@@ -467,7 +471,9 @@ function Index() {
                   <div className="menu-grid">
                     {items.map((item) => (
                       <article className={`menu-item ${!item.inStock ? "sold-out" : ""}`} key={item.id}>
-                        {item.image && <img className="menu-thumb" src={item.image} alt="" />}
+                        {item.image && (
+                          <img className="menu-thumb" src={item.image} alt="" loading="lazy" decoding="async" />
+                        )}
                         <div className="menu-item-copy">
                           <h4>
                             {item.name}
@@ -543,8 +549,18 @@ function Index() {
           </div>
           <div className="visit-side">
             <div className="visit-photos">
-              <img src={site.visitPhotos.storefront.src} alt={site.visitPhotos.storefront.alt} />
-              <img src={site.visitPhotos.interior.src} alt={site.visitPhotos.interior.alt} />
+              <img
+                src={site.visitPhotos.storefront.src}
+                alt={site.visitPhotos.storefront.alt}
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                src={site.visitPhotos.interior.src}
+                alt={site.visitPhotos.interior.alt}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div className="map-wrap">
               <iframe title={`${site.name} map`} src={mapEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
@@ -562,7 +578,7 @@ function Index() {
         <section className="last-call container">
           <div>
             <span className="eyebrow">{site.copy.lastCallEyebrow}</span>
-            <h2>{site.tagline}</h2>
+            <h2>{site.copy.lastCallHeading}</h2>
           </div>
           <OrderButton />
         </section>

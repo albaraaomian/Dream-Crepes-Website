@@ -27,6 +27,7 @@ export type MenuCategory = {
 export type Photo = {
   src: string;
   alt: string;
+  caption?: string;
 };
 
 const pageTitle = "Dream Crepes | Crêpes, Waffles & Desserts in Dearborn, MI";
@@ -61,8 +62,8 @@ export const site = {
   hero: {
     eyebrow: "DEARBORN, MICHIGAN",
     lead: "Late-night sweets from",
-    image: "/photos/nutella-and-fruits-crepe.jpg",
-    imageAlt: "Nutella and Fruits Crêpe from Dream Crepes",
+    image: "/photos/mojitos.jpg",
+    imageAlt: "Pomegranate Dusk, Blue Horizon, and Midnight Blue mojitos from Dream Crepes",
     stamp: ["LATE", "NIGHT", "SWEETS"],
   },
   promises: [
@@ -72,11 +73,11 @@ export const site = {
   ],
   copy: {
     featuredEyebrow: "FAVORITES",
-    featuredHeading: "Sweet favorites.",
+    featuredHeading: "Tonight's favorites.",
     galleryEyebrow: "PHOTOS",
-    galleryHeading: "A peek at the sweets.",
+    galleryHeading: "As they look on the table.",
     menuEyebrow: "MENU",
-    menuHeading: "The menu.",
+    menuHeading: "The late-night menu.",
     menuIntro: "Crêpes, waffles, mini pancakes, bowls, fruit cakes, cheesecakes, and mojitos.",
     orderingEyebrow: "ORDERING",
     orderingHeading: "Order ahead.",
@@ -84,6 +85,7 @@ export const site = {
     visitEyebrow: "VISIT",
     visitHeading: "Find us in Dearborn.",
     lastCallEyebrow: "SEE YOU SOON",
+    lastCallHeading: "Open every night until 2\u00A0AM.",
   },
   /** DoorDash featured row, in the order shown on the store page. */
   featuredIds: [
@@ -95,13 +97,13 @@ export const site = {
     "dubai-crepe",
   ],
   gallery: [
-    { src: "/photos/nutella-and-fruits-crepe.jpg", alt: "Nutella and Fruits Crêpe" },
-    { src: "/photos/mojitos.jpg", alt: "Pomegranate Dusk, Blue Horizon, and Midnight Blue mojitos" },
-    { src: "/photos/fruit-cakes.jpg", alt: "Fruit cakes on a plate" },
-    { src: "/photos/cheesecakes.jpg", alt: "Biscoff, Fruity Pebbles, Cookie Monster, and Dubai cheesecakes" },
-    { src: "/photos/pizookie.jpg", alt: "Pizookie with ice cream" },
-    { src: "/photos/kinder-crepe.jpg", alt: "Kinder Crêpe" },
-    { src: "/photos/biscoff-crepe.jpg", alt: "Biscoff Crêpe" },
+    { src: "/photos/mojitos.jpg", alt: "Pomegranate Dusk, Blue Horizon, and Midnight Blue mojitos", caption: "Mojitos" },
+    { src: "/photos/kinder-crepe.jpg", alt: "Kinder Crêpe", caption: "Kinder Crêpe" },
+    { src: "/photos/nutella-and-fruits-crepe.jpg", alt: "Nutella and Fruits Crêpe", caption: "Nutella and Fruits" },
+    { src: "/photos/pizookie.jpg", alt: "Pizookie with ice cream", caption: "Pizookie" },
+    { src: "/photos/biscoff-crepe.jpg", alt: "Biscoff Crêpe", caption: "Biscoff Crêpe" },
+    { src: "/photos/fruit-cakes.jpg", alt: "Fruit cakes on a plate", caption: "Fruit cakes" },
+    { src: "/photos/cheesecakes.jpg", alt: "Biscoff, Fruity Pebbles, Cookie Monster, and Dubai cheesecakes", caption: "Cheesecakes" },
   ] satisfies Photo[],
   visitPhotos: {
     storefront: { src: "/photos/mojitos.jpg", alt: "Pomegranate Dusk, Blue Horizon, and Midnight Blue mojitos at Dream Crepes" },
